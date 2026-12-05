@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c831f">
+  <title>Blinkit — Groceries in minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Freshcart home">
+      <span class="brand-mark">FC</span>
+      <span>fresh<span>cart</span></span>
+    </a>
+    <button class="location" type="button">
+      <span>Delivery in <strong>10 minutes</strong></span>
+      <span class="location-name">Your current location <b>⌄</b></span>
+    </button>
+    <label class="search" aria-label="Search products">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm0-2a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Zm5.5.9L21 21.5l-1.5 1.5-5-5.1 1.5-1.5Z"/></svg>
+      <input id="searchInput" type="search" placeholder="Search “milk”">
+      <span class="search-key">/</span>
+    </label>
+    <button class="account" type="button"><span>👤</span> Account</button>
+    <button id="cartButton" class="cart-button" type="button">
+      <span class="cart-icon">🛒</span>
+      <span id="cartLabel"><strong>My Cart</strong><small>0 items</small></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SUMMER FRESH</span>
+        <h1>Get your groceries<br><em>in 10 minutes</em></h1>
+        <p>Fresh picks, everyday essentials, and your favourite snacks delivered fast.</p>
+        <button class="hero-button" type="button" data-scroll="products">Shop groceries <span>→</span></button>
+      </div>
+      <div class="hero-art" aria-label="Fresh grocery basket illustration">
+        <div class="fruit fruit-orange">🍊</div>
+        <div class="fruit fruit-bread">🥖</div>
+        <div class="fruit fruit-milk">🥛</div>
+        <div class="fruit fruit-leaf">🥬</div>
+        <div class="basket"><div class="basket-items">🥕 <span>🍅</span> 🥑</div></div>
+        <div class="speed-badge"><b>10</b><small>MINUTES</small></div>
+      </div>
+    </section>
+
+    <section class="categories" aria-labelledby="categoryTitle">
+      <div class="section-heading">
+        <h2 id="categoryTitle">Shop by category</h2>
+        <button id="viewAll" type="button">View all</button>
+      </div>
+      <div id="categoryList" class="category-list"></div>
+    </section>
+
+    <section id="products" class="products-section" aria-labelledby="productsTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow green">POPULAR NOW</span><h2 id="productsTitle">Fresh & fast picks</h2></div>
+        <div class="filter-pills" id="filterPills"></div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>No products found. Try another search.</p>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header"><h2>My Cart</h2><button id="closeCart" type="button" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer"><div><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><button type="button">Proceed to checkout <span>→</span></button></div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+  <div id="toast" class="toast">Added to cart</div>
+  <script src="script.js"></script>
+</body>
+</html>
